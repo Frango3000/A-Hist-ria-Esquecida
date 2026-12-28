@@ -5,23 +5,31 @@ Mod narrativo de exploração arqueológica para Minecraft Java 1.20.2 + Forge 4
 ## Instalação para teste
 1. Instale Minecraft Forge 1.20.2 (48.1.0).
 2. Coloque o JAR do mod e GeckoLib Forge 1.20.2 (4.3.1) na pasta `.minecraft/mods`.
-3. Inicie o perfil Forge e crie um mundo novo para testar a geração das ruínas.
-4. Explore o Overworld para encontrar as ruínas arqueológicas. Cada ruína contém um baú com itens de início da campanha.
-5. O Guia de Campo e o Fragmento de Inscrição são encontrados no baú da ruína.
-6. O Diário de Campo é fabricado com livro, pena e tinta.
-7. O Cristal de Memória é fabricado com fragmentos de ametista e um fragmento de eco, obtido naturalmente em Cidades Antigas.
-8. A Pedra de Fundação Antiga e o Pedestal de Memória também possuem receitas de fabricação.
+3. Inicie o perfil Forge e crie um mundo novo para testar a geração natural das ruínas.
+4. Explore o Overworld para encontrar ruínas arqueológicas; o baú contém os itens iniciais.
+5. No modo Criativo, use `/historia ajuda` para ver os comandos de teste.
+6. Use `/historia itens` para receber os itens e blocos do mod.
+7. Use `/historia ruina` para gerar uma ruína de teste perto de você.
+8. O Diário de Campo é fabricado com livro, papel, pena e bússola. A receita vanilla de Livro e Pena permanece inalterada.
 
 ## Conteúdo implementado
+- Aba criativa exclusiva “A História Esquecida”, com todos os itens e blocos do mod.
+- Comandos de teste disponíveis somente no modo Criativo.
 - Ruína arqueológica de superfície gerada no Overworld, com baú e tabela de saque própria.
-- Guia de Campo e Fragmento de Inscrição obtidos por exploração, sem entrega automática.
-- Diário de Campo e Cristal de Memória fabricáveis com materiais do jogo.
-- Pedra de Fundação Antiga e Pedestal de Memória fabricáveis.
+- Guia de Campo e Fragmento de Inscrição obtidos por exploração.
+- Diário de Campo com receita própria e distinta da receita vanilla.
+- Cristal de Memória, Pedra de Fundação Antiga e Pedestal de Memória.
 - Registros e missões com progresso persistente por jogador.
-- Cristal de Memória ativa o Pedestal e libera uma nova descoberta.
+
+## Comandos de teste (modo Criativo)
+- `/historia ajuda` — mostra os comandos disponíveis.
+- `/historia itens` — entrega os itens e blocos do mod.
+- `/historia ruina` — gera uma ruína de teste à sua frente.
+
+Os comandos existem para facilitar a validação dos conteúdos. A progressão normal continua baseada em exploração e obtenção natural.
 
 ## Estado do projeto
-Versão 0.1.2 — progressão natural de obtenção de itens e saque da primeira ruína. A compilação e o teste automatizado de inicialização são executados pelo GitHub Actions.
+Versão 0.1.3 — correções dos comandos de teste, receita exclusiva do Diário de Campo e aba criativa separada. O GitHub Actions compila e publica o JAR.
 
 ## Compilar
-Java 17 e Gradle 8.4: `gradle build --no-daemon`. O GitHub Actions publica o JAR após cada build aprovado.
+Java 17 e Gradle 8.4: `gradle build --no-daemon`.

@@ -4,6 +4,7 @@ import com.exemplo.historia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -129,6 +130,63 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
         } else {
             // Atribuição pela API vanilla também cobre implementações de chunk
             // que adiam a criação do BlockEntity durante a geração.
+            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+                    .setLootTable(level, random, chestPos, LOOT_TABLE);
+        }
+        return true;
+    }
+
+
+    /**
+     * Gera uma versão compacta da ruína para os comandos de teste no Criativo.
+     * A geração natural continua usando o método place() acima.
+     */
+    public static boolean gerarRuinaTeste(ServerLevel level, BlockPos center, RandomSource random) {
+        int baseY = level.getHeight(Heightmap.Types.WORLD_SURFACE, center.getX(), center.getZ());
+        int minY = baseY;
+        int maxY = baseY;
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                int y = level.getHeight(Heightmap.Types.WORLD_SURFACE,
+                        center.getX() + x, center.getZ() + z);
+                minY = Math.min(minY, y);
+                maxY = Math.max(maxY, y);
+                if (!level.getBlockState(new BlockPos(center.getX() + x, y, center.getZ() + z))
+                        .canBeReplaced()) {
+                    return false;
+                }
+            }
+        }
+        if (maxY - minY > 1) {
+            return false;
+        }
+
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                if (random.nextFloat() > 0.10F) {
+                    level.setBlock(new BlockPos(center.getX() + x, baseY - 1, center.getZ() + z),
+                            random.nextInt(4) == 0
+                                    ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState()
+                                    : Blocks.STONE_BRICKS.defaultBlockState(), 3);
+                }
+            }
+        }
+        for (int x : new int[]{-3, 3}) {
+            for (int z : new int[]{-3, 3}) {
+                int height = 2 + random.nextInt(2);
+                for (int dy = 0; dy < height; dy++) {
+                    level.setBlock(new BlockPos(center.getX() + x, baseY + dy, center.getZ() + z),
+                            Blocks.STONE_BRICKS.defaultBlockState(), 3);
+                }
+            }
+        }
+        level.setBlock(new BlockPos(center.getX(), baseY, center.getZ()),
+                ModBlocks.PEDESTAL_MEMORIA.get().defaultBlockState(), 3);
+        BlockPos chestPos = new BlockPos(center.getX(), baseY, center.getZ() + 2);
+        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
+            chest.setLootTable(LOOT_TABLE, random.nextLong());
+        } else {
             net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
                     .setLootTable(level, random, chestPos, LOOT_TABLE);
         }
