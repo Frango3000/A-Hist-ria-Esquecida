@@ -21,6 +21,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.DIARIO_CAMPO.get());
                         output.accept(ModItems.CRISTAL_MEMORIA.get());
                         output.accept(ModItems.PEDRA_FUNDACAO_ANTIGA.get());
+                        output.accept(ModItems.PEDESTAL_MEMORIA.get());
                     })
                     .build());
 

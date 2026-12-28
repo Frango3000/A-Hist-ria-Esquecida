@@ -29,5 +29,9 @@ public final class ModItems {
             ITEMS.register("pedra_fundacao_antiga",
                     () -> new BlockItem(ModBlocks.PEDRA_FUNDACAO_ANTIGA.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> PEDESTAL_MEMORIA =
+            ITEMS.register("pedestal_memoria",
+                    () -> new BlockItem(ModBlocks.PEDESTAL_MEMORIA.get(), new Item.Properties()));
+
     private ModItems() {}
 }

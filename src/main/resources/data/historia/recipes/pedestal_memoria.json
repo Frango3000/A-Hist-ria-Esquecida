@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "SAS",
+    "SSS"
+  ],
+  "key": {
+    "D": { "item": "minecraft:echo_shard" },
+    "S": { "item": "minecraft:polished_deepslate" },
+    "A": { "item": "minecraft:amethyst_shard" }
+  },
+  "result": {
+    "item": "historia:pedestal_memoria",
+    "count": 1
+  }
+}

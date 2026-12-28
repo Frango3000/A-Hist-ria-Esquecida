@@ -20,7 +20,12 @@ public final class RegistroHistoria {
             "Uma Inscrição Esquecida",
             "A pedra está rachada. Entre as marcas gastas, ainda é possível distinguir a palavra: EXPEDIÇÃO.");
 
-    private static final List<Registro> REGISTROS = List.of(REGISTRO_001);
+    public static final Registro REGISTRO_002 = new Registro(
+            "registro_002",
+            "A Memória Adormecida",
+            "O cristal desperta no pedestal. Uma voz distante sussurra: a memória não está no cristal, mas no lugar que ele recorda.");
+
+    private static final List<Registro> REGISTROS = List.of(REGISTRO_001, REGISTRO_002);
 
     public static List<Registro> todos() {
         return REGISTROS;

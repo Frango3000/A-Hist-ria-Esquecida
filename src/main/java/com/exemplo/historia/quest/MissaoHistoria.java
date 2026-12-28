@@ -19,7 +19,12 @@ public final class MissaoHistoria {
             "Uma inscrição esquecida",
             "Examine o Fragmento de Inscrição para registrar a primeira pista.");
 
-    private static final List<Missao> MISSOES = List.of(MISSAO_001);
+    public static final Missao MISSAO_002 = new Missao(
+            "memoria_adormecida",
+            "A memória adormecida",
+            "Encontre um Pedestal de Memória e ative-o com um Cristal de Memória.");
+
+    private static final List<Missao> MISSOES = List.of(MISSAO_001, MISSAO_002);
 
     public static List<Missao> todas() {
         return MISSOES;
