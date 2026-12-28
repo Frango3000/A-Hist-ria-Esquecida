@@ -11,13 +11,13 @@
 - Primeira missão, “Uma inscrição esquecida”, com conclusão persistente.
 - Diário exibe registros descobertos e progresso das missões.
 - Bloco decorativo Pedra de Fundação Antiga, com receita, modelo e loot próprios.
-- Cristal de Memória e Pedestal de Memória: o cristal ativa o pedestal, registra uma descoberta e conclui a segunda missão.
+- Cristal de Memória fabricável com fragmentos de ametista e um fragmento de eco.
+- Pedestal de Memória: o cristal ativa o pedestal, registra uma descoberta e conclui a segunda missão.
 - Progresso individual salvo nos dados persistentes do jogador.
 - Compatibilidade de leitura com o formato antigo do Registro 001.
 
 ### Validação
 - Diário, catálogo de registros e primeira missão: compilação aprovada no GitHub Actions.
 - Pedra de Fundação Antiga: compilação aprovada no GitHub Actions.
-- Cristal de Memória: aguardando compilação.
-- Pedestal de Memória e segunda missão: aguardando compilação.
+- Cristal de Memória, Pedestal de Memória e segunda missão: aguardando compilação.
 - Teste dentro do Minecraft: ainda não realizado.
