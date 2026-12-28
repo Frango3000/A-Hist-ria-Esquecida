@@ -10,10 +10,12 @@
 - Registro 001 desbloqueado ao examinar o Fragmento de Inscrição.
 - Primeira missão, “Uma inscrição esquecida”, com conclusão persistente.
 - Diário exibe registros descobertos e progresso das missões.
+- Bloco decorativo Pedra de Fundação Antiga, com receita, modelo e loot próprios.
 - Progresso individual salvo nos dados persistentes do jogador.
 - Compatibilidade de leitura com o formato antigo do Registro 001.
 
 ### Validação
 - Compilação do protótipo com Diário de Campo e receita: aprovada no GitHub Actions.
-- Catálogo de registros e primeira missão: aguardando execução do GitHub Actions.
+- Catálogo de registros e primeira missão: compilação aprovada no GitHub Actions.
+- Bloco de ruína e recursos associados: aguardando execução do GitHub Actions.
 - Teste dentro do Minecraft: ainda não realizado.
