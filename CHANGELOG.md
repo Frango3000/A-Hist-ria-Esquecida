@@ -11,6 +11,7 @@
 - Primeira missão, “Uma inscrição esquecida”, com conclusão persistente.
 - Diário exibe registros descobertos e progresso das missões.
 - Bloco decorativo Pedra de Fundação Antiga, com receita, modelo e loot próprios.
+- Item Cristal de Memória adicionado como artefato-chave para futuras mecânicas de memória.
 - Progresso individual salvo nos dados persistentes do jogador.
 - Compatibilidade de leitura com o formato antigo do Registro 001.
 
@@ -18,4 +19,5 @@
 - Compilação do protótipo com Diário de Campo e receita: aprovada no GitHub Actions.
 - Catálogo de registros e primeira missão: compilação aprovada no GitHub Actions.
 - Bloco de ruína e recursos associados: aguardando execução do GitHub Actions.
+- Cristal de Memória: aguardando compilação.
 - Teste dentro do Minecraft: ainda não realizado.

@@ -1,6 +1,7 @@
 {
   "item.historia.fragmento_inscricao": "Inscription Fragment",
   "item.historia.diario_campo": "Field Journal",
+  "item.historia.cristal_memoria": "Memory Crystal",
   "itemGroup.historia": "Forgotten History",
   "block.historia.pedra_fundacao_antiga": "Ancient Foundation Stone"
 }

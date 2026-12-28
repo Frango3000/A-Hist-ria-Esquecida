@@ -19,6 +19,7 @@ public final class ModCreativeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.FRAGMENTO_INSCRICAO.get());
                         output.accept(ModItems.DIARIO_CAMPO.get());
+                        output.accept(ModItems.CRISTAL_MEMORIA.get());
                         output.accept(ModItems.PEDRA_FUNDACAO_ANTIGA.get());
                     })
                     .build());

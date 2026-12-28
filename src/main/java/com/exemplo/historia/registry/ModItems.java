@@ -21,6 +21,10 @@ public final class ModItems {
             ITEMS.register("diario_campo",
                     () -> new DiarioCampoItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> CRISTAL_MEMORIA =
+            ITEMS.register("cristal_memoria",
+                    () -> new Item(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> PEDRA_FUNDACAO_ANTIGA =
             ITEMS.register("pedra_fundacao_antiga",
                     () -> new BlockItem(ModBlocks.PEDRA_FUNDACAO_ANTIGA.get(), new Item.Properties()));
