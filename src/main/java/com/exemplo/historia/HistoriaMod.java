@@ -1,6 +1,7 @@
 package com.exemplo.historia;
 
 import com.exemplo.historia.registry.ModItems;
+import com.exemplo.historia.registry.ModCreativeTabs;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
@@ -13,6 +14,7 @@ public final class HistoriaMod {
 
     public HistoriaMod() {
         ModItems.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
+        ModCreativeTabs.TABS.register(FMLJavaModLoadingContext.get().getModEventBus());
         LOGGER.info("Minecraft: A História Esquecida foi carregado.");
     }
 }
