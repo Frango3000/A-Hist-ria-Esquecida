@@ -1,3 +1,5 @@
 {
-  "item.historia.fragmento_inscricao": "Inscription Fragment"
+  "item.historia.fragmento_inscricao": "Inscription Fragment",
+  "item.historia.diario_campo": "Field Journal",
+  "itemGroup.historia": "Forgotten History"
 }
