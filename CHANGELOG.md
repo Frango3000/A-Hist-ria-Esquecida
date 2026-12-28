@@ -6,12 +6,14 @@
 - Aba criativa própria: A História Esquecida.
 - Integração da GeckoLib 4.3.1 para Forge 1.20.2.
 - Diário de Campo fabricável com livro, pena e bolsa de tinta.
-- Registro 001 desbloqueado ao examinar o Fragmento de Inscrição.
 - Catálogo central de registros, preparado para novas descobertas.
+- Registro 001 desbloqueado ao examinar o Fragmento de Inscrição.
+- Primeira missão, “Uma inscrição esquecida”, com conclusão persistente.
+- Diário exibe registros descobertos e progresso das missões.
 - Progresso individual salvo nos dados persistentes do jogador.
 - Compatibilidade de leitura com o formato antigo do Registro 001.
 
 ### Validação
 - Compilação do protótipo com Diário de Campo e receita: aprovada no GitHub Actions.
-- Compilação do catálogo central de registros: aguardando execução do GitHub Actions.
+- Catálogo de registros e primeira missão: aguardando execução do GitHub Actions.
 - Teste dentro do Minecraft: ainda não realizado.
