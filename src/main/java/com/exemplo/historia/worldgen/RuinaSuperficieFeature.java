@@ -121,7 +121,7 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
         int clueY = heights[radius + 1][radius];
         BlockPos clueFloor = new BlockPos(origin.getX() + 1, clueY - 1, origin.getZ());
         level.setBlock(clueFloor, Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), 2);
-        ItemEntity fragment = new ItemEntity(level,
+        ItemEntity fragment = new ItemEntity(level.getLevel(),
                 clueFloor.getX() + 0.5D, clueFloor.getY() + 1.05D, clueFloor.getZ() + 0.5D,
                 new ItemStack(ModItems.FRAGMENTO_INSCRICAO.get()));
         level.addFreshEntity(fragment);
