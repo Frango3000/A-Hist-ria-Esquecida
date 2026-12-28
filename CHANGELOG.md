@@ -5,11 +5,13 @@
 - Item Fragmento de Inscrição, com primeiro texto narrativo.
 - Aba criativa própria: A História Esquecida.
 - Integração da GeckoLib 4.3.1 para Forge 1.20.2.
-- Diário de Campo: registra e exibe o Registro 001.
-- Descoberta do primeiro fragmento gravada nos dados persistentes do jogador.
-- Receita de fabricação do Diário de Campo com livro, pena e bolsa de tinta.
+- Diário de Campo fabricável com livro, pena e bolsa de tinta.
+- Registro 001 desbloqueado ao examinar o Fragmento de Inscrição.
+- Catálogo central de registros, preparado para novas descobertas.
+- Progresso individual salvo nos dados persistentes do jogador.
+- Compatibilidade de leitura com o formato antigo do Registro 001.
 
 ### Validação
-- Compilação base com GeckoLib: aprovada no GitHub Actions.
-- Compilação contendo Diário de Campo e receita: aguardando execução final do workflow.
+- Compilação do protótipo com Diário de Campo e receita: aprovada no GitHub Actions.
+- Compilação do catálogo central de registros: aguardando execução do GitHub Actions.
 - Teste dentro do Minecraft: ainda não realizado.
