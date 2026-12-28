@@ -24,7 +24,8 @@ jobs:
       - name: Smoke test dedicated server
         run: |
           mkdir -p run
-          printf 'eula=true\n' > run/eula.txt
+          printf 'eula=true\n' > eula.txt
+          cp eula.txt run/eula.txt
           set +e
           timeout 300s gradle runServer --no-daemon --console=plain
           server_status=$?
