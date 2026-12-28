@@ -31,7 +31,7 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
         int maxY = Integer.MIN_VALUE;
         int[][] heights = new int[radius * 2 + 1][radius * 2 + 1];
 
-        // Primeiro valida o terreno inteiro: evita ruínas suspensas, submersas ou em árvores.
+        // Valida toda a área antes de alterar o terreno.
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
                 int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG,
@@ -42,11 +42,11 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
 
                 BlockPos ground = new BlockPos(origin.getX() + x, y - 1, origin.getZ() + z);
                 if (!level.getFluidState(ground).isEmpty()
-                        || !level.getBlockState(ground).isSolid()) {
+                        || !level.getBlockState(ground).isSolidRender(level, ground)) {
                     return false;
                 }
-                for (int dy = 0; dy < 4; dy++) {
-                    BlockPos above = ground.above(dy + 1);
+                for (int dy = 1; dy <= 4; dy++) {
+                    BlockPos above = ground.above(dy);
                     if (!level.getBlockState(above).canBeReplaced()
                             || !level.getFluidState(above).isEmpty()) {
                         return false;
@@ -92,16 +92,19 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
             }
         }
 
-        // Paredes baixas interrompidas para sugerir a planta de uma antiga expedição.
+        // Paredes baixas interrompidas, sugerindo a planta de um antigo posto.
         for (int i = -1; i <= 1; i++) {
             if (random.nextFloat() > 0.35F) {
-                placeWall(level, origin, heights, -radius, i, radius, Blocks.MOSSY_STONE_BRICKS.defaultBlockState());
+                placeWall(level, origin, heights, -radius, i,
+                        Blocks.MOSSY_STONE_BRICKS.defaultBlockState());
             }
             if (random.nextFloat() > 0.35F) {
-                placeWall(level, origin, heights, radius, i, radius, Blocks.CRACKED_STONE_BRICKS.defaultBlockState());
+                placeWall(level, origin, heights, radius, i,
+                        Blocks.CRACKED_STONE_BRICKS.defaultBlockState());
             }
             if (i != 0 && random.nextBoolean()) {
-                placeWall(level, origin, heights, i, -radius, radius, Blocks.STONE_BRICKS.defaultBlockState());
+                placeWall(level, origin, heights, i, -radius,
+                        Blocks.STONE_BRICKS.defaultBlockState());
             }
         }
 
@@ -114,7 +117,7 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
     }
 
     private static void placeWall(WorldGenLevel level, BlockPos origin, int[][] heights,
-            int x, int z, int ignoredRadius, BlockState state) {
+            int x, int z, BlockState state) {
         int y = heights[x + 3][z + 3];
         level.setBlock(new BlockPos(origin.getX() + x, y, origin.getZ() + z), state, 2);
     }
