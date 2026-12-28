@@ -1,6 +1,5 @@
 package com.exemplo.historia.command;
 
-import com.exemplo.historia.HistoriaMod;
 import com.exemplo.historia.registry.ModBlocks;
 import com.exemplo.historia.registry.ModItems;
 import com.exemplo.historia.worldgen.RuinaSuperficieFeature;
@@ -13,23 +12,15 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.RegisterCommandsEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(modid = HistoriaMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class HistoriaCommands {
     private HistoriaCommands() {}
 
-    @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("historia")
-                .then(Commands.literal("ajuda").executes(context -> {
-                    context.getSource().sendSuccess(() -> Component.literal(
-                            "A História Esquecida — comandos de teste (somente no Criativo): "
-                            + "/historia itens | /historia ruina | /historia ajuda"), false);
-                    return 1;
-                }))
+                .executes(context -> ajuda(context.getSource()))
+                .then(Commands.literal("ajuda").executes(context -> ajuda(context.getSource())))
                 .then(Commands.literal("itens").executes(context -> {
                     ServerPlayer player = context.getSource().getPlayerOrException();
                     if (!player.isCreative()) {
@@ -69,6 +60,12 @@ public final class HistoriaCommands {
                             "Ruína de teste gerada perto de você. O baú contém os itens iniciais."), false);
                     return 1;
                 })));
+    }
+
+    private static int ajuda(CommandSourceStack source) {
+        source.sendSuccess(() -> Component.literal(
+                "A História Esquecida: /historia itens | /historia ruina | /historia ajuda"), false);
+        return 1;
     }
 
     private static void entregar(ServerPlayer player, ItemStack stack) {
