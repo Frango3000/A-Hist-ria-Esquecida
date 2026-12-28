@@ -22,14 +22,14 @@ Mod narrativo de exploração arqueológica para Minecraft Java 1.20.2 + Forge 4
 - Registros e missões com progresso persistente por jogador.
 
 ## Comandos de teste (modo Criativo)
-- `/historia ajuda` — mostra os comandos disponíveis.
+- `/historia` ou `/historia ajuda` — mostra os comandos disponíveis.
 - `/historia itens` — entrega os itens e blocos do mod.
 - `/historia ruina` — gera uma ruína de teste à sua frente.
 
 Os comandos existem para facilitar a validação dos conteúdos. A progressão normal continua baseada em exploração e obtenção natural.
 
 ## Estado do projeto
-Versão 0.1.3 — correções dos comandos de teste, receita exclusiva do Diário de Campo e aba criativa separada. O GitHub Actions compila e publica o JAR.
+Versão 0.1.4 — correção do registro de comandos e posicionamento explícito da aba criativa. A compilação automática verifica o JAR gerado; os testes dentro do cliente Minecraft ainda precisam ser validados.
 
 ## Compilar
 Java 17 e Gradle 8.4: `gradle build --no-daemon`.

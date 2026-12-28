@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.1.4 — correção de registro no Forge
+- Registro explícito do evento de comandos no barramento Forge.
+- Comandos /historia, /historia ajuda, /historia itens e /historia ruina.
+- Aba “A História Esquecida” posicionada explicitamente na lista de abas do Criativo.
+- Mantida a restrição dos comandos de entrega e geração ao modo Criativo.
+
 ## 0.1.3 — correções para testes no Criativo
 - Restaurados os comandos /historia ajuda, /historia itens e /historia ruina, limitados ao modo Criativo.
 - /historia itens entrega todos os itens e blocos do mod para testes.
