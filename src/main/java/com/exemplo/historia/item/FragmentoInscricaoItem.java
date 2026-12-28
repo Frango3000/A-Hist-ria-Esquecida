@@ -1,5 +1,6 @@
 package com.exemplo.historia.item;
 
+import com.exemplo.historia.journal.RegistroHistoria;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,8 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public final class FragmentoInscricaoItem extends Item {
-    public static final String REGISTRO_001_KEY = "historia_registro_001";
-
     public FragmentoInscricaoItem(Properties properties) { super(properties); }
 
     @Override
@@ -19,15 +18,20 @@ public final class FragmentoInscricaoItem extends Item {
             net.minecraft.world.entity.player.Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.getPersistentData().putBoolean(REGISTRO_001_KEY, true);
+            boolean novo = RegistroHistoria.desbloquear(serverPlayer, RegistroHistoria.REGISTRO_001);
             serverPlayer.sendSystemMessage(Component.literal("REGISTRO 001 — UMA INSCRIÇÃO ESQUECIDA")
                     .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
-            serverPlayer.sendSystemMessage(Component.literal(
-                    "A pedra está rachada. Entre as marcas gastas, ainda é possível distinguir a palavra: EXPEDIÇÃO.")
+            serverPlayer.sendSystemMessage(Component.literal(RegistroHistoria.REGISTRO_001.descricao())
                     .withStyle(ChatFormatting.GRAY));
-            serverPlayer.sendSystemMessage(Component.literal(
-                    "O registro foi acrescentado ao seu Diário de Campo.")
-                    .withStyle(ChatFormatting.DARK_AQUA));
+            if (novo) {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Nova descoberta adicionada ao seu Diário de Campo.")
+                        .withStyle(ChatFormatting.DARK_AQUA));
+            } else {
+                serverPlayer.sendSystemMessage(Component.literal(
+                        "Esta descoberta já está registrada no seu Diário de Campo.")
+                        .withStyle(ChatFormatting.DARK_GRAY));
+            }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
