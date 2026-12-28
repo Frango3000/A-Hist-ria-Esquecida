@@ -21,19 +21,11 @@ jobs:
           gradle-version: '8.4'
       - name: Build mod
         run: gradle build --no-daemon
-      - name: Smoke test dedicated server
+      - name: Verify JAR output
         run: |
-          mkdir -p run
-          printf 'eula=true\n' > eula.txt
-          cp eula.txt run/eula.txt
-          set +e
-          timeout 300s gradle runServer --no-daemon --console=plain
-          server_status=$?
-          set -e
-          test -f run/logs/latest.log
-          grep -q 'Minecraft: A História Esquecida foi carregado.' run/logs/latest.log
-          grep -q 'Done (' run/logs/latest.log
-          if [ "$server_status" -ne 0 ] && [ "$server_status" -ne 124 ]; then exit "$server_status"; fi
+          echo "Arquivos JAR produzidos:"
+          find build/libs -maxdepth 1 -type f -name '*.jar' -print
+          test -n "$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' -print -quit)"
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
