@@ -3,6 +3,7 @@ package com.exemplo.historia.registry;
 import com.exemplo.historia.HistoriaMod;
 import com.exemplo.historia.item.DiarioCampoItem;
 import com.exemplo.historia.item.FragmentoInscricaoItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,6 +20,10 @@ public final class ModItems {
     public static final RegistryObject<Item> DIARIO_CAMPO =
             ITEMS.register("diario_campo",
                     () -> new DiarioCampoItem(new Item.Properties().stacksTo(1)));
+
+    public static final RegistryObject<Item> PEDRA_FUNDACAO_ANTIGA =
+            ITEMS.register("pedra_fundacao_antiga",
+                    () -> new BlockItem(ModBlocks.PEDRA_FUNDACAO_ANTIGA.get(), new Item.Properties()));
 
     private ModItems() {}
 }
