@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:feather" },
+    { "item": "minecraft:ink_sac" }
+  ],
+  "result": {
+    "item": "historia:diario_campo",
+    "count": 1
+  }
+}
