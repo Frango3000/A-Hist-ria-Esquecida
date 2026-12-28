@@ -1,8 +1,17 @@
 {
+  "item.historia.guia_inicial": "Guia de Campo",
   "item.historia.fragmento_inscricao": "Fragmento de Inscrição",
   "item.historia.diario_campo": "Diário de Campo",
   "item.historia.cristal_memoria": "Cristal de Memória",
   "itemGroup.historia": "A História Esquecida",
   "block.historia.pedra_fundacao_antiga": "Pedra de Fundação Antiga",
-  "block.historia.pedestal_memoria": "Pedestal de Memória"
+  "block.historia.pedestal_memoria": "Pedestal de Memória",
+  "guide.historia.title": "§6§l=== GUIA DE CAMPO: A HISTÓRIA ESQUECIDA ===",
+  "guide.historia.welcome": "§7Você é um explorador investigando vestígios de civilizações antigas.",
+  "guide.historia.journal": "§e1. Diário: use o Diário de Campo para consultar registros e missões.",
+  "guide.historia.fragment": "§e2. Primeira descoberta: encontre e use um Fragmento de Inscrição.",
+  "guide.historia.memory": "§e3. Memórias: coloque um Pedestal de Memória e use nele um Cristal de Memória.",
+  "guide.historia.ruins": "§e4. Ruínas: explore o Overworld e procure estruturas antigas em chunks novos.",
+  "guide.historia.help": "§8Os itens também estão na aba criativa “A História Esquecida”.",
+  "guide.historia.received": "§aVocê recebeu o Guia de Campo. Use-o para ver as instruções iniciais."
 }

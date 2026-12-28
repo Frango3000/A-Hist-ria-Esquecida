@@ -1,8 +1,17 @@
 {
+  "item.historia.guia_inicial": "Field Guide",
   "item.historia.fragmento_inscricao": "Inscription Fragment",
   "item.historia.diario_campo": "Field Journal",
   "item.historia.cristal_memoria": "Memory Crystal",
   "itemGroup.historia": "Forgotten History",
   "block.historia.pedra_fundacao_antiga": "Ancient Foundation Stone",
-  "block.historia.pedestal_memoria": "Memory Pedestal"
+  "block.historia.pedestal_memoria": "Memory Pedestal",
+  "guide.historia.title": "§6§l=== FIELD GUIDE: FORGOTTEN HISTORY ===",
+  "guide.historia.welcome": "§7You are an explorer investigating traces of ancient civilizations.",
+  "guide.historia.journal": "§e1. Journal: use the Field Journal to review discoveries and missions.",
+  "guide.historia.fragment": "§e2. First discovery: find and use an Inscription Fragment.",
+  "guide.historia.memory": "§e3. Memories: place a Memory Pedestal and use a Memory Crystal on it.",
+  "guide.historia.ruins": "§e4. Ruins: explore the Overworld and search newly generated chunks.",
+  "guide.historia.help": "§8Items are also available in the “Forgotten History” creative tab.",
+  "guide.historia.received": "§aYou received the Field Guide. Use it to read the starting instructions."
 }
