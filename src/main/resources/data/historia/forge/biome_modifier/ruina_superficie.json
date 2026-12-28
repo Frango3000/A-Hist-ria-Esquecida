@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "historia:ruina_superficie",
+  "step": "surface_structures"
+}
