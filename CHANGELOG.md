@@ -16,4 +16,5 @@
 ### Validação
 - Cristal de Memória: compilação aprovada no GitHub Actions.
 - Pedestal de Memória, segunda missão e geração da ruína: aguardando compilação.
+- Geração da ruína: compilação aprovada nas execuções #39 e #40 do GitHub Actions.
 - Teste dentro do Minecraft: ainda não realizado.

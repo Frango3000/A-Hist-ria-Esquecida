@@ -1,8 +1,11 @@
 package com.exemplo.historia.worldgen;
 
 import com.exemplo.historia.registry.ModBlocks;
+import com.exemplo.historia.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -113,6 +116,15 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
                 ModBlocks.PEDESTAL_MEMORIA.get().defaultBlockState(), 2);
         level.setBlock(new BlockPos(origin.getX(), centerY - 1, origin.getZ()),
                 Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), 2);
+
+        // A primeira pista fica ao lado do pedestal para iniciar a investigação.
+        int clueY = heights[radius + 1][radius];
+        BlockPos clueFloor = new BlockPos(origin.getX() + 1, clueY - 1, origin.getZ());
+        level.setBlock(clueFloor, Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), 2);
+        ItemEntity fragment = new ItemEntity(level,
+                clueFloor.getX() + 0.5D, clueFloor.getY() + 1.05D, clueFloor.getZ() + 0.5D,
+                new ItemStack(ModItems.FRAGMENTO_INSCRICAO.get()));
+        level.addFreshEntity(fragment);
         return true;
     }
 
