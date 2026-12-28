@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 0.1.2 — obtenção natural dos itens
+- A ruína de superfície agora contém um baú com tabela de saque própria.
+- Guia de Campo e Fragmento de Inscrição passam a ser encontrados explorando a ruína.
+- Removida a entrega automática do Guia ao entrar no mundo.
+- Removidos os comandos de obtenção de itens e teleporte para ruínas.
+- Mantidas as receitas de fabricação do Diário, Cristal, Pedra de Fundação e Pedestal.
+- Corrigido o fluxo inicial para depender de exploração e saque, não de comandos.
+
 ## 0.1.1 — guia inicial e acesso aos itens
 - Adicionado Guia de Campo com instruções de início.
 - Guia entregue automaticamente na primeira entrada de cada jogador.

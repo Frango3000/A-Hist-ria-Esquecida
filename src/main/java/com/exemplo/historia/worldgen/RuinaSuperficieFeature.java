@@ -1,13 +1,12 @@
 package com.exemplo.historia.worldgen;
 
 import com.exemplo.historia.registry.ModBlocks;
-import com.exemplo.historia.registry.ModItems;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -15,10 +14,14 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Gera um pequeno posto arqueológico em terreno plano.
- * A geração só ocorre quando toda a área está livre de água e obstáculos.
+ * Gera uma ruína arqueológica com um baú de saque próprio.
+ * Os itens de campanha são encontrados explorando a estrutura, nunca entregues
+ * artificialmente durante a geração do mundo.
  */
 public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfiguration> {
+    private static final ResourceLocation LOOT_TABLE =
+            new ResourceLocation("historia", "chests/ruina_superficie");
+
     public RuinaSuperficieFeature() {
         super(NoneFeatureConfiguration.CODEC);
     }
@@ -117,14 +120,18 @@ public final class RuinaSuperficieFeature extends Feature<NoneFeatureConfigurati
         level.setBlock(new BlockPos(origin.getX(), centerY - 1, origin.getZ()),
                 Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), 2);
 
-        // A primeira pista fica ao lado do pedestal para iniciar a investigação.
-        int clueY = heights[radius + 1][radius];
-        BlockPos clueFloor = new BlockPos(origin.getX() + 1, clueY - 1, origin.getZ());
-        level.setBlock(clueFloor, Blocks.CHISELED_STONE_BRICKS.defaultBlockState(), 2);
-        ItemEntity fragment = new ItemEntity(level.getLevel(),
-                clueFloor.getX() + 0.5D, clueFloor.getY() + 1.05D, clueFloor.getZ() + 0.5D,
-                new ItemStack(ModItems.FRAGMENTO_INSCRICAO.get()));
-        level.addFreshEntity(fragment);
+        // Baú de exploração: os documentos e artefatos são gerados ao abrir.
+        BlockPos chestPos = new BlockPos(origin.getX(), heights[radius][radius + 2],
+                origin.getZ() + 2);
+        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState(), 3);
+        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
+            chest.setLootTable(LOOT_TABLE, random.nextLong());
+        } else {
+            // Atribuição pela API vanilla também cobre implementações de chunk
+            // que adiam a criação do BlockEntity durante a geração.
+            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+                    .setLootTable(level, random, chestPos, LOOT_TABLE);
+        }
         return true;
     }
 

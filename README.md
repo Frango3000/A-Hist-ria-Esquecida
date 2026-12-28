@@ -5,21 +5,23 @@ Mod narrativo de exploração arqueológica para Minecraft Java 1.20.2 + Forge 4
 ## Instalação para teste
 1. Instale Minecraft Forge 1.20.2 (48.1.0).
 2. Coloque o JAR do mod e GeckoLib Forge 1.20.2 (4.3.1) na pasta `.minecraft/mods`.
-3. Inicie o perfil Forge e entre em um mundo.
-4. Na primeira entrada, o jogador recebe automaticamente o Guia de Campo.
-5. Use o Guia de Campo para ler as instruções iniciais.
-6. No Criativo, procure a aba própria **A História Esquecida**. Os itens também aparecem nas abas Ferramentas e Utilidades e Blocos de Construção.
+3. Inicie o perfil Forge e crie um mundo novo para testar a geração das ruínas.
+4. Explore o Overworld para encontrar as ruínas arqueológicas. Cada ruína contém um baú com itens de início da campanha.
+5. O Guia de Campo e o Fragmento de Inscrição são encontrados no baú da ruína.
+6. O Diário de Campo é fabricado com livro, pena e tinta.
+7. O Cristal de Memória é fabricado com fragmentos de ametista e um fragmento de eco, obtido naturalmente em Cidades Antigas.
+8. A Pedra de Fundação Antiga e o Pedestal de Memória também possuem receitas de fabricação.
 
 ## Conteúdo implementado
-- Guia de Campo entregue automaticamente uma vez por jogador.
-- Aba criativa própria com todos os itens e blocos do mod.
-- Atalhos de acesso nas abas criativas padrão.
-- Fragmento de Inscrição, Diário de Campo, Cristal de Memória, Pedra de Fundação Antiga e Pedestal de Memória.
+- Ruína arqueológica de superfície gerada no Overworld, com baú e tabela de saque própria.
+- Guia de Campo e Fragmento de Inscrição obtidos por exploração, sem entrega automática.
+- Diário de Campo e Cristal de Memória fabricáveis com materiais do jogo.
+- Pedra de Fundação Antiga e Pedestal de Memória fabricáveis.
 - Registros e missões com progresso persistente por jogador.
-- Primeira ruína arqueológica de superfície gerada raramente no Overworld.
+- Cristal de Memória ativa o Pedestal e libera uma nova descoberta.
 
 ## Estado do projeto
-Versão 0.1.1 — correção de onboarding e acesso aos itens. Compilação automatizada e teste de inicialização ainda pendentes.
+Versão 0.1.2 — progressão natural de obtenção de itens e saque da primeira ruína. A compilação e o teste automatizado de inicialização são executados pelo GitHub Actions.
 
 ## Compilar
 Java 17 e Gradle 8.4: `gradle build --no-daemon`. O GitHub Actions publica o JAR após cada build aprovado.
