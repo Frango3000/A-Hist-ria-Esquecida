@@ -15,8 +15,11 @@ public final class ModCreativeTabs {
     public static final RegistryObject<CreativeModeTab> HISTORIA_TAB =
             TABS.register("historia", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.historia"))
-                    .icon(() -> new ItemStack(ModItems.FRAGMENTO_INSCRICAO.get()))
-                    .displayItems((parameters, output) -> output.accept(ModItems.FRAGMENTO_INSCRICAO.get()))
+                    .icon(() -> new ItemStack(ModItems.DIARIO_CAMPO.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(ModItems.FRAGMENTO_INSCRICAO.get());
+                        output.accept(ModItems.DIARIO_CAMPO.get());
+                    })
                     .build());
 
     private ModCreativeTabs() {}
